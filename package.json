@@ -1,8 +1,8 @@
 {
-  "name": "@kaionex/ion-ui",
+  "name": "@kaionex/leaf-ui",
   "version": "1.0.0",
   "private": false,
-  "description": "Ion UI — The unified React & Tailwind CSS v4 design system for KAIONEX products (EMS, POS, FMS, Orbit), engineered by Techloom.ai (Pvt) Ltd.",
+  "description": "Leaf UI — The unified React & Tailwind CSS v4 design system for KAIONEX products (EMS, POS, FMS, Orbit), engineered by Techloom.ai (Pvt) Ltd.",
   "author": "Techloom.ai (Pvt) Ltd <techtechloom@gmail.com>",
   "license": "MIT",
   "type": "module",

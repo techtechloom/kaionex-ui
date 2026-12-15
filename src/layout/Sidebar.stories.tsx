@@ -12,13 +12,16 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: () => (
-    <div className="h-screen w-64 bg-[var(--color-charcoal)]">
+    <div className="h-screen w-64">
       <Sidebar
         items={[
           { id: "a", label: "Overview", active: true },
-          { id: "b", label: "Inventory" },
+          { id: "b", label: "Attendance" },
+          { id: "c", label: "Leave" },
+          { id: "d", label: "Reports" },
         ]}
-        productLabel="POS"
+        productLabel="EMS"
+        productSubtitle="Employee Management System"
       />
     </div>
   ),

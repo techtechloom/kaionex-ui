@@ -5,6 +5,7 @@ export const BRAND_ASSETS = {
   mark: "/brand/kaionex-mark.png",
   wordmark: "/brand/kaionex-wordmark.png",
   favicon: "/favicon.png",
+  techloomMark: "/brand/techloom-mark.svg",
 } as const;
 
 export interface IonBrandLogoProps
@@ -15,7 +16,7 @@ export interface IonBrandLogoProps
   height?: number | string;
 }
 
-export function IonLogo({
+export function LeafLogo({
   markOnly = false,
   className = "",
   height = 28,
@@ -37,11 +38,14 @@ export function IonLogo({
         {...rest}
       />
       {!markOnly ? (
-        <span className="text-sm font-semibold tracking-tight">Ion UI</span>
+        <span className="text-sm font-semibold tracking-tight">Leaf UI</span>
       ) : null}
     </span>
   );
 }
+
+/** @deprecated Use LeafLogo */
+export const IonLogo = LeafLogo;
 
 /** Full KAIONEX wordmark, or triangle mark when `markOnly`. */
 export function KaionexLogo({
@@ -87,15 +91,12 @@ export function PoweredByTechloom({
         .join(" ")}
       {...rest}
     >
+      <span>Powered by</span>
       <img
-        src={BRAND_ASSETS.mark}
-        alt=""
-        className="size-5 object-contain"
-        aria-hidden
+        src={BRAND_ASSETS.techloomMark}
+        alt="Techloom.ai"
+        className="h-5 w-5 object-contain"
       />
-      <span>
-        Powered by <span className="font-medium text-kx-text">Techloom.ai</span>
-      </span>
     </a>
   );
 }

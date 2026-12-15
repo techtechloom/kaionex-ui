@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "../utils/cn";
-import { KaionexLogo, PoweredByTechloom } from "../foundations/BrandLogos";
+import { BrandLogo } from "../ems/chrome/BrandLogo";
+import { PoweredByTechloom } from "../foundations/BrandLogos";
 
 export interface SidebarItem {
   id: string;
@@ -16,6 +17,7 @@ export interface SidebarProps extends HTMLAttributes<HTMLDivElement> {
   footer?: ReactNode;
   collapsed?: boolean;
   productLabel?: string;
+  productSubtitle?: string;
 }
 
 export function Sidebar({
@@ -23,18 +25,19 @@ export function Sidebar({
   footer,
   collapsed = false,
   productLabel = "EMS",
+  productSubtitle = "Employee Management System",
   className,
   ...rest
 }: SidebarProps) {
   return (
-    <div className={cn("flex h-full flex-col", className)} {...rest}>
-      <div className="flex items-center gap-2 border-b border-white/10 px-4 py-4">
-        <KaionexLogo markOnly={collapsed} className="text-white" />
-        {!collapsed ? (
-          <span className="rounded bg-[var(--color-brand-primary)]/20 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-300">
-            {productLabel}
-          </span>
-        ) : null}
+    <div className={cn("flex h-full flex-col bg-[var(--color-charcoal)]", className)} {...rest}>
+      <div className="border-b border-white/10 px-3 py-4">
+        <BrandLogo
+          title={productLabel}
+          subtitle={collapsed ? "" : productSubtitle}
+          compact={collapsed}
+          dark
+        />
       </div>
       <nav className="flex-1 space-y-1 overflow-y-auto p-2" aria-label="Primary">
         {items.map((item) => {
@@ -46,7 +49,7 @@ export function Sidebar({
               type={item.href ? undefined : "button"}
               onClick={item.onClick}
               className={cn(
-                "flex w-full items-center gap-3 rounded-kx-md px-3 py-2 text-sm transition-colors",
+                "flex w-full items-center gap-3 rounded-kx-md px-3 py-2 text-sm font-medium transition-colors",
                 item.active
                   ? "bg-[var(--color-brand-primary)] text-white"
                   : "text-slate-300 hover:bg-white/5 hover:text-white",
@@ -65,7 +68,7 @@ export function Sidebar({
       <div className="border-t border-white/10 p-3">
         {footer ??
           (!collapsed ? (
-            <PoweredByTechloom className="text-slate-400 hover:text-white [&_span:last-child_span]:text-white" />
+            <PoweredByTechloom className="text-slate-400 hover:text-white" />
           ) : null)}
       </div>
     </div>

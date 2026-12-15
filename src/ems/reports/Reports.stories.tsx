@@ -114,7 +114,7 @@ export const WorkOutput: Story = {
       tasks={[
         {
           id: "t1",
-          title: "Ship Ion UI EMS port",
+          title: "Ship Leaf UI EMS port",
           assignee: "Anya Silva",
           status: "In progress",
           dueDate: "2026-03-12",

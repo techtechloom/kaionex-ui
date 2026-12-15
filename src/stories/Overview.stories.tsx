@@ -1,12 +1,8 @@
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Button, BUTTON_VARIANTS } from "../components/Button";
+import { Card } from "../components/Card";
 import { StatusChip } from "../components/StatusChip";
-import {
-  IonLogo,
-  KaionexLogo,
-  PoweredByTechloom,
-} from "../foundations/BrandLogos";
 import { brandTokens, statusTokens } from "../foundations/tokens";
 import {
   KaionexProductSwitcher,
@@ -25,30 +21,11 @@ const SWATCHES = [
   { name: "Inactive", hex: statusTokens.inactive },
 ] as const;
 
-function Glass({
-  className = "",
-  children,
-}: {
-  className?: string;
-  children: ReactNode;
-}) {
-  return (
-    <div
-      className={[
-        "rounded-2xl border border-[var(--color-brand-primary)]/20 bg-[#151C2C]/80 backdrop-blur-sm",
-        className,
-      ].join(" ")}
-    >
-      {children}
-    </div>
-  );
-}
-
 function OverviewPage() {
   const { theme, setTheme, resolvedTheme } = useThemePreference();
   const [copied, setCopied] = useState<string | null>(null);
   const [product, setProduct] = useState<KaionexProductId>("ems");
-  const installCmd = "npm install @kaionex/ion-ui";
+  const installCmd = "npm install @kaionex/leaf-ui";
 
   const copy = async (value: string) => {
     try {
@@ -61,138 +38,122 @@ function OverviewPage() {
   };
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-[var(--color-charcoal)] text-slate-100 font-kx-sans">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-24 top-0 h-80 w-80 rounded-full bg-[var(--color-brand-primary)]/15 blur-3xl"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute bottom-10 right-0 h-72 w-72 rounded-full bg-[var(--color-brand-primary)]/10 blur-3xl"
-      />
-
-      <div className="relative mx-auto max-w-6xl px-6 py-10 md:px-10 md:py-14">
-        <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <div className="space-y-4">
-            <KaionexLogo height={40} />
-            <div className="flex items-center gap-3">
-              <IonLogo markOnly height={36} />
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-brand-primary)]">
-                  @kaionex/ion-ui
-                </p>
-                <h1 className="text-2xl font-semibold tracking-tight text-white md:text-3xl">
-                  Ion UI
-                </h1>
-              </div>
-            </div>
-          </div>
-          <PoweredByTechloom className="text-slate-400 hover:text-white" />
+    <div className="min-h-screen w-full bg-kx-canvas text-kx-text font-kx-sans">
+      <div className="mx-auto max-w-6xl space-y-6 px-6 py-10 md:px-10 md:py-14">
+        <header className="space-y-1">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--color-brand-primary)]">
+            @kaionex/leaf-ui
+          </p>
+          <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
+            Leaf UI
+          </h1>
+          <p className="max-w-2xl text-sm text-kx-text-muted">
+            Unified design system for KAIONEX EMS, POS, FMS &amp; Orbit — same
+            tokens, surfaces, and components your product apps ship with.
+          </p>
         </header>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-6 md:gap-5">
-          {/* Hero */}
-          <Glass className="md:col-span-4 p-6 md:p-8">
-            <div className="mb-4 flex flex-wrap items-center gap-2">
-              <span className="rounded-md border border-[var(--color-brand-primary)]/40 bg-[var(--color-brand-primary)]/15 px-2.5 py-1 text-xs font-semibold text-emerald-300">
-                v1.0.0
+          <Card
+            className="md:col-span-4"
+            title={
+              <span className="flex flex-wrap items-center gap-2">
+                <span>Leaf UI</span>
+                <StatusChip tone="info" label="Design system" />
+                <span className="rounded-kx-md border border-[var(--color-brand-primary)]/35 bg-kx-accent-muted px-2 py-0.5 text-[11px] font-semibold text-[var(--color-brand-primary)]">
+                  v1.0.0
+                </span>
               </span>
-              <StatusChip tone="info" label="Design system" />
-            </div>
-            <h2 className="text-3xl font-semibold tracking-tight text-white md:text-4xl">
-              Ion UI
-            </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400">
-              Unified Design System for KAIONEX EMS, POS, FMS &amp; Orbit —
-              Powered by Techloom.ai
+            }
+            description="Install once — use the same Button, Card, StatusChip, and EMS modules across every KAIONEX product."
+            footer={
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <code className="truncate font-kx-mono text-xs text-kx-text">
+                  {installCmd}
+                </code>
+                <Button
+                  size="sm"
+                  variant="soft"
+                  onClick={() => copy(installCmd)}
+                >
+                  {copied === installCmd ? "Copied" : "Copy"}
+                </Button>
+              </div>
+            }
+          >
+            <p className="text-sm leading-relaxed text-kx-text-muted">
+              This catalog is built from the library itself. What you see here is
+              the component language EMS and sibling apps should inherit — not a
+              separate docs skin.
             </p>
-            <button
-              type="button"
-              onClick={() => copy(installCmd)}
-              className="mt-6 flex w-full items-center justify-between gap-3 rounded-xl border border-[var(--color-brand-primary)]/25 bg-[#0C111D] px-4 py-3 font-mono text-sm text-slate-100 hover:border-[var(--color-brand-primary)]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)]"
-            >
-              <span className="truncate">{installCmd}</span>
-              <span className="shrink-0 text-xs font-sans font-medium text-emerald-400">
-                {copied === installCmd ? "Copied" : "Copy"}
-              </span>
-            </button>
-          </Glass>
+          </Card>
 
-          {/* Theme */}
-          <Glass className="md:col-span-2 p-6">
-            <h3 className="text-sm font-semibold text-white">Theme</h3>
-            <p className="mt-1 text-xs text-slate-400">
-              Light · Dark · System (persisted)
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
+          <Card
+            className="md:col-span-2"
+            title="Theme"
+            description="Light · Dark · System (persisted)"
+          >
+            <div className="flex flex-wrap gap-2">
               {(["light", "dark", "system"] as const).map((mode) => (
-                <button
+                <Button
                   key={mode}
-                  type="button"
+                  size="sm"
+                  variant={theme === mode ? "primary" : "outline"}
                   onClick={() => setTheme(mode)}
-                  className={[
-                    "rounded-full border px-3 py-1.5 text-xs font-medium capitalize",
-                    theme === mode
-                      ? "border-transparent bg-[var(--color-brand-primary)] text-white"
-                      : "border-white/15 text-slate-300",
-                  ].join(" ")}
+                  className="capitalize"
                 >
                   {mode}
-                </button>
+                </Button>
               ))}
             </div>
-            <p className="mt-4 text-sm text-slate-300">
+            <p className="mt-4 text-sm text-kx-text-muted">
               Resolved:{" "}
-              <span className="font-medium text-emerald-300">
+              <span className="font-medium text-[var(--color-brand-primary)]">
                 {resolvedTheme}
               </span>
             </p>
-            <div className="mt-4 rounded-xl border border-white/10 bg-kx-canvas p-3 text-kx-text">
+            <div className="mt-4 rounded-kx-lg border border-kx-border bg-kx-surface-sunken p-3">
               <p className="text-xs text-kx-text-muted">Live canvas sample</p>
               <Button size="sm" className="mt-2">
                 Primary
               </Button>
             </div>
-          </Glass>
+          </Card>
 
-          {/* Token swatches */}
-          <Glass className="md:col-span-3 p-6">
-            <h3 className="text-sm font-semibold text-white">Token swatches</h3>
-            <p className="mt-1 text-xs text-slate-400">
-              Click any swatch to copy its hex value
-            </p>
-            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <Card
+            className="md:col-span-3"
+            title="Token swatches"
+            description="Click any swatch to copy its hex value"
+          >
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {SWATCHES.map((swatch) => (
                 <button
                   key={swatch.hex + swatch.name}
                   type="button"
                   onClick={() => copy(swatch.hex)}
-                  className="rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)]"
+                  className="rounded-kx-lg text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-primary)]"
                 >
                   <span
-                    className="mb-2 block aspect-square w-full rounded-xl border border-white/10"
+                    className="mb-2 block aspect-square w-full rounded-kx-lg border border-kx-border"
                     style={{ backgroundColor: swatch.hex }}
                   />
-                  <span className="block text-xs font-medium text-slate-200">
+                  <span className="block text-xs font-medium text-kx-text">
                     {swatch.name}
                   </span>
-                  <span className="block font-mono text-[11px] text-slate-500">
+                  <span className="block font-kx-mono text-[11px] text-kx-text-muted">
                     {copied === swatch.hex ? "Copied" : swatch.hex}
                   </span>
                 </button>
               ))}
             </div>
-          </Glass>
+          </Card>
 
-          {/* Live sandbox */}
-          <Glass className="md:col-span-3 p-6">
-            <h3 className="text-sm font-semibold text-white">
-              Live component sandbox
-            </h3>
-            <p className="mt-1 text-xs text-slate-400">
-              Button · StatusChip · KaionexProductSwitcher
-            </p>
-            <div className="mt-4 space-y-5 rounded-xl border border-white/10 bg-[#0C111D]/70 p-4">
+          <Card
+            className="md:col-span-3"
+            title="Live component sandbox"
+            description="Button · StatusChip · KaionexProductSwitcher"
+          >
+            <div className="space-y-5 rounded-kx-lg border border-kx-border bg-kx-surface-sunken p-4">
               <KaionexProductSwitcher
                 value={product}
                 onChange={(p) => setProduct(p.id)}
@@ -213,7 +174,7 @@ function OverviewPage() {
                 ))}
               </div>
             </div>
-          </Glass>
+          </Card>
         </div>
       </div>
     </div>
@@ -233,6 +194,6 @@ export default meta;
 type Story = StoryObj;
 
 export const DesignSystem: Story = {
-  name: "Ion UI",
+  name: "Leaf UI",
   render: () => <OverviewPage />,
 };

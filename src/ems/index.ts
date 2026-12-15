@@ -1,5 +1,5 @@
 /**
- * EMS presentational catalog — ported from ems-fresh into Ion UI.
+ * EMS presentational catalog — ported from ems-fresh into Leaf UI.
  * Banner collisions are resolved by preferring `./banners` as the canonical set.
  */
 

@@ -14,6 +14,7 @@ const preview: Preview = {
     layout: "centered",
     backgrounds: { disable: true },
     options: {
+      showPanel: false,
       storySort: {
         order: [
           "Overview",
@@ -88,8 +89,10 @@ const preview: Preview = {
 
       return (
         <ThemeProvider>
-          <div className="min-h-[40vh] w-full bg-kx-canvas p-8 text-kx-text font-kx-sans">
-            <Story />
+          <div className="min-h-[40vh] w-full bg-kx-canvas p-8 text-kx-text font-kx-sans antialiased">
+            <div className="mx-auto w-full max-w-5xl">
+              <Story />
+            </div>
           </div>
         </ThemeProvider>
       );

@@ -1,13 +1,124 @@
 <link rel="icon" type="image/png" href="/favicon.png" />
 <link rel="apple-touch-icon" href="/favicon.png" />
 <style>
-  /* Powered by Techloom.ai footer in the manager sidebar */
-  #storybook-explorer-tree {
-    padding-bottom: 4.5rem !important;
+  /* —— EMS-like Storybook sidebar —— */
+  .sidebar-container {
+    background: #0c111d !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
   }
 
+  #storybook-explorer-tree {
+    padding: 0.5rem 0.5rem 4.5rem !important;
+  }
+
+  /* Brand row */
+  .sidebar-header,
+  [class*="sidebar-header"] {
+    min-height: 64px !important;
+    height: auto !important;
+    align-items: center !important;
+    padding: 14px 12px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    background: #0c111d !important;
+  }
+
+  .sidebar-header > a,
+  .sidebar-header a[title] {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex: 1 1 auto !important;
+    max-width: calc(100% - 40px) !important;
+    min-width: 0 !important;
+    text-decoration: none !important;
+  }
+
+  .sidebar-header img,
+  [class*="sidebar-header"] img,
+  .sidebar-header a img {
+    width: 100% !important;
+    max-width: 168px !important;
+    height: auto !important;
+    max-height: 28px !important;
+    object-fit: contain !important;
+    object-position: left center !important;
+  }
+
+  /* Hide Storybook default brand text if image+title duplicate awkwardly */
+  .sidebar-header [class*="css-"] span {
+    font-weight: 600 !important;
+    letter-spacing: -0.01em !important;
+  }
+
+  /* Search */
+  .search-field,
+  [class*="search-field"] {
+    margin: 0.5rem 0.5rem 0.75rem !important;
+  }
+
+  .search-field input,
+  [class*="search-field"] input {
+    background: #151c2c !important;
+    border: 1px solid rgba(0, 146, 95, 0.25) !important;
+    border-radius: 0.5rem !important;
+    color: #f1f5f9 !important;
+  }
+
+  /* Section roots (Overview, Foundations, …) */
+  [data-nodetype="group"] > button,
+  [data-nodetype="root"] > button {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    color: #94a3b8 !important;
+    padding: 0.5rem 0.75rem !important;
+  }
+
+  /* Story / component rows — match EMS Sidebar items */
+  [data-nodetype="component"] > button,
+  [data-nodetype="story"] > a,
+  [data-nodetype="story"] > button,
+  [data-nodetype="group"] [data-nodetype="component"] > button {
+    margin: 2px 0 !important;
+    border-radius: 0.5rem !important;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    color: #cbd5e1 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  [data-nodetype="component"] > button:hover,
+  [data-nodetype="story"] > a:hover,
+  [data-nodetype="story"] > button:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: #ffffff !important;
+  }
+
+  /* Active item = EMS solid emerald */
+  [data-nodetype="story"][data-selected="true"] > a,
+  [data-nodetype="story"][data-selected="true"] > button,
+  [data-nodetype="component"][data-selected="true"] > button,
+  a[data-selected="true"],
+  button[data-selected="true"] {
+    background: #00925f !important;
+    color: #ffffff !important;
+    border-radius: 0.5rem !important;
+  }
+
+  [data-nodetype="story"][data-selected="true"] > a:hover,
+  [data-nodetype="story"][data-selected="true"] > button:hover,
+  a[data-selected="true"]:hover,
+  button[data-selected="true"]:hover {
+    background: #007a4f !important;
+    color: #ffffff !important;
+  }
+
+  /* Footer powered-by */
   .sidebar-container::after {
-    content: "Powered by Techloom.ai";
+    content: "Powered by";
     position: absolute;
     left: 0;
     right: 0;
@@ -17,20 +128,17 @@
     align-items: center;
     justify-content: center;
     height: 3rem;
-    border-top: 1px solid rgba(0, 146, 95, 0.2);
-    background: #0c111d;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #0c111d;
+    background-image: url("/brand/techloom-mark.svg");
+    background-repeat: no-repeat;
+    background-size: 20px 20px;
+    background-position: calc(50% + 40px) center;
     color: #94a3b8;
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.02em;
+    padding-right: 26px;
     pointer-events: none;
-  }
-
-  /* Keep brand mark readable in the manager header */
-  .sidebar-header img,
-  [class*="sidebar-header"] img {
-    max-height: 28px !important;
-    width: auto !important;
-    object-fit: contain;
   }
 </style>

@@ -1,11 +1,11 @@
 import { addons } from "@storybook/manager-api";
 import { create } from "@storybook/theming";
 
-const ionTheme = create({
+const leafTheme = create({
   base: "dark",
-  brandTitle: "Ion UI",
+  brandTitle: "Leaf UI",
   brandUrl: "https://kaionex.app",
-  brandImage: "/brand/kaionex-mark.png",
+  brandImage: "/brand/kaionex-wordmark.png",
   brandTarget: "_blank",
 
   colorPrimary: "#00925F",
@@ -38,7 +38,7 @@ const ionTheme = create({
 });
 
 addons.setConfig({
-  theme: ionTheme,
+  theme: leafTheme,
   sidebar: {
     showRoots: true,
   },

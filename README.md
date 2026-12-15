@@ -1,11 +1,11 @@
-# @kaionex/ion-ui
+# @kaionex/leaf-ui
 
-**Ion UI** — The unified React & Tailwind CSS v4 design system for KAIONEX products (EMS, POS, FMS, Orbit), engineered by Techloom.ai (Pvt) Ltd.
+**Leaf UI** — The unified React & Tailwind CSS v4 design system for KAIONEX products (EMS, POS, FMS, Orbit), engineered by Techloom.ai (Pvt) Ltd.
 
 ## Install
 
 ```bash
-npm install @kaionex/ion-ui
+npm install @kaionex/leaf-ui
 ```
 
 ```tsx
@@ -17,8 +17,8 @@ import {
   PresenceStrip,
   NotificationDrawer,
   AttendanceHeatmap,
-} from "@kaionex/ion-ui";
-import "@kaionex/ion-ui/styles.css";
+} from "@kaionex/leaf-ui";
+import "@kaionex/leaf-ui/styles.css";
 ```
 
 ## Structure

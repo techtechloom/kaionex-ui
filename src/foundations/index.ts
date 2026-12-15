@@ -1,4 +1,5 @@
 export {
+  LeafLogo,
   IonLogo,
   KaionexLogo,
   PoweredByTechloom,

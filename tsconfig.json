@@ -17,6 +17,7 @@
     "noEmit": true,
     "baseUrl": ".",
     "paths": {
+      "@kaionex/leaf-ui": ["./src/index.ts"],
       "@kaionex/ion-ui": ["./src/index.ts"],
       "@/*": ["./src/*"]
     }
