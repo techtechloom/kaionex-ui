@@ -27,7 +27,8 @@
     "build": "cross-env ROLLUP_SKIP_NODEJS_NATIVE=1 tsup src/index.ts --format cjs,esm --dts --clean && npm run build:css",
     "build:css": "tailwindcss -i ./src/styles/styles.css -o ./dist/styles.css --minify",
     "storybook": "cross-env ROLLUP_SKIP_NODEJS_NATIVE=1 storybook dev -p 6006",
-    "build-storybook": "cross-env ROLLUP_SKIP_NODEJS_NATIVE=1 storybook build"
+    "build-storybook": "cross-env ROLLUP_SKIP_NODEJS_NATIVE=1 storybook build",
+    "vercel-build": "npm run build-storybook"
   },
   "peerDependencies": {
     "react": "^19.0.0",
