@@ -1,0 +1,1 @@
+export { EmsMascotSvg } from "./EmsMascot";

@@ -1,0 +1,59 @@
+{
+  "name": "@kaionex/ion-ui",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Ion UI — The unified React & Tailwind CSS v4 design system for KAIONEX products (EMS, POS, FMS, Orbit), engineered by Techloom.ai (Pvt) Ltd.",
+  "author": "Techloom.ai (Pvt) Ltd <techtechloom@gmail.com>",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "cross-env ROLLUP_SKIP_NODEJS_NATIVE=1 tsup src/index.ts --format cjs,esm --dts --clean && npm run build:css",
+    "build:css": "tailwindcss -i ./src/styles/styles.css -o ./dist/styles.css --minify",
+    "storybook": "cross-env ROLLUP_SKIP_NODEJS_NATIVE=1 storybook dev -p 6006",
+    "build-storybook": "cross-env ROLLUP_SKIP_NODEJS_NATIVE=1 storybook build"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@storybook/addon-essentials": "^8.6.14",
+    "@storybook/addon-interactions": "^8.6.14",
+    "@storybook/addon-links": "^8.6.14",
+    "@storybook/addon-themes": "^8.6.14",
+    "@storybook/blocks": "^8.6.14",
+    "@storybook/react": "^8.6.14",
+    "@storybook/react-vite": "^8.6.14",
+    "@storybook/test": "^8.6.14",
+    "@tailwindcss/cli": "^4.1.8",
+    "@tailwindcss/vite": "^4.1.8",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "@vitejs/plugin-react": "^4.5.1",
+    "cross-env": "^10.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "storybook": "^8.6.14",
+    "tailwindcss": "^4.1.8",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

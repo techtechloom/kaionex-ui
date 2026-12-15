@@ -1,0 +1,202 @@
+/*
+ * Ion UI — KAIONEX Unified Design Tokens
+ * Primary Emerald: #00925F | Deep Charcoal: #0C111D
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Brand */
+  --color-brand-primary: #00925f;
+  --color-brand-primary-hover: #007a4f;
+  --color-brand-primary-muted: #d1fae5;
+  --color-brand-on-primary: #ffffff;
+  --color-charcoal: #0c111d;
+
+  /* Canvas & surfaces (light) */
+  --kx-canvas: #ffffff;
+  --kx-surface: #f8fafc;
+  --kx-surface-raised: #ffffff;
+  --kx-surface-sunken: #f1f5f9;
+  --kx-overlay: rgba(12, 17, 29, 0.45);
+
+  /* Text */
+  --kx-text: #0c111d;
+  --kx-text-muted: #64748b;
+  --kx-text-subtle: #94a3b8;
+  --kx-text-inverse: #ffffff;
+
+  /* Borders & focus */
+  --kx-border: #e2e8f0;
+  --kx-border-strong: #cbd5e1;
+  --kx-ring: #00925f;
+
+  /* Semantic status */
+  --kx-success: #16a34a;
+  --kx-success-muted: #dcfce7;
+  --kx-warning: #f59e0b;
+  --kx-warning-muted: #fef3c7;
+  --kx-error: #dc2626;
+  --kx-error-muted: #fee2e2;
+  --kx-info: #3b82f6;
+  --kx-info-muted: #dbeafe;
+  --kx-progress: #8b5cf6;
+  --kx-progress-muted: #ede9fe;
+  --kx-inactive: #64748b;
+  --kx-inactive-muted: #f1f5f9;
+
+  /* Accent aliases (map to brand) */
+  --kx-accent: var(--color-brand-primary);
+  --kx-accent-hover: var(--color-brand-primary-hover);
+  --kx-accent-muted: var(--color-brand-primary-muted);
+  --kx-accent-foreground: var(--color-brand-on-primary);
+  --kx-danger: var(--kx-error);
+  --kx-danger-hover: #b91c1c;
+  --kx-danger-muted: var(--kx-error-muted);
+  --kx-danger-foreground: #ffffff;
+
+  /* Radius */
+  --kx-radius-sm: 0.375rem;
+  --kx-radius-md: 0.5rem;
+  --kx-radius-lg: 0.75rem;
+  --kx-radius-xl: 1rem;
+
+  /* Elevation */
+  --kx-shadow-sm: 0 1px 2px rgba(12, 17, 29, 0.06);
+  --kx-shadow-md: 0 4px 12px rgba(12, 17, 29, 0.08);
+  --kx-shadow-lg: 0 12px 32px rgba(12, 17, 29, 0.14);
+
+  /* Typography */
+  --kx-font-sans: "DM Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --kx-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --kx-font-display: "DM Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+
+  /* Spacing scale */
+  --kx-space-1: 0.25rem;
+  --kx-space-2: 0.5rem;
+  --kx-space-3: 0.75rem;
+  --kx-space-4: 1rem;
+  --kx-space-5: 1.25rem;
+  --kx-space-6: 1.5rem;
+  --kx-space-8: 2rem;
+  --kx-space-10: 2.5rem;
+  --kx-space-12: 3rem;
+}
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-brand-primary: #00925f;
+  --color-brand-primary-hover: #10b981;
+  --color-brand-primary-muted: rgba(0, 146, 95, 0.18);
+  --color-brand-on-primary: #ffffff;
+  --color-charcoal: #0c111d;
+
+  --kx-canvas: #0c111d;
+  --kx-surface: #111827;
+  --kx-surface-raised: #151c2c;
+  --kx-surface-sunken: #0a0f18;
+  --kx-overlay: rgba(0, 0, 0, 0.6);
+
+  --kx-text: #f1f5f9;
+  --kx-text-muted: #94a3b8;
+  --kx-text-subtle: #64748b;
+  --kx-text-inverse: #0c111d;
+
+  --kx-border: #1e293b;
+  --kx-border-strong: #334155;
+  --kx-ring: #00925f;
+
+  --kx-success: #22c55e;
+  --kx-success-muted: rgba(22, 163, 74, 0.18);
+  --kx-warning: #fbbf24;
+  --kx-warning-muted: rgba(245, 158, 11, 0.18);
+  --kx-error: #f87171;
+  --kx-error-muted: rgba(220, 38, 38, 0.18);
+  --kx-info: #60a5fa;
+  --kx-info-muted: rgba(59, 130, 246, 0.18);
+  --kx-progress: #a78bfa;
+  --kx-progress-muted: rgba(139, 92, 246, 0.18);
+  --kx-inactive: #94a3b8;
+  --kx-inactive-muted: rgba(100, 116, 139, 0.2);
+
+  --kx-accent: var(--color-brand-primary);
+  --kx-accent-hover: var(--color-brand-primary-hover);
+  --kx-accent-muted: var(--color-brand-primary-muted);
+  --kx-accent-foreground: var(--color-brand-on-primary);
+  --kx-danger: var(--kx-error);
+  --kx-danger-hover: #ef4444;
+  --kx-danger-muted: var(--kx-error-muted);
+  --kx-danger-foreground: #0c111d;
+
+  --kx-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --kx-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --kx-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+@theme inline {
+  --color-brand-primary: #00925f;
+  --color-charcoal: #0c111d;
+
+  --color-kx-canvas: var(--kx-canvas);
+  --color-kx-surface: var(--kx-surface);
+  --color-kx-surface-raised: var(--kx-surface-raised);
+  --color-kx-surface-sunken: var(--kx-surface-sunken);
+  --color-kx-overlay: var(--kx-overlay);
+
+  --color-kx-text: var(--kx-text);
+  --color-kx-text-muted: var(--kx-text-muted);
+  --color-kx-text-subtle: var(--kx-text-subtle);
+  --color-kx-text-inverse: var(--kx-text-inverse);
+
+  --color-kx-accent: var(--kx-accent);
+  --color-kx-accent-hover: var(--kx-accent-hover);
+  --color-kx-accent-muted: var(--kx-accent-muted);
+  --color-kx-accent-foreground: var(--kx-accent-foreground);
+
+  --color-kx-border: var(--kx-border);
+  --color-kx-border-strong: var(--kx-border-strong);
+  --color-kx-ring: var(--kx-ring);
+
+  --color-kx-success: var(--kx-success);
+  --color-kx-success-muted: var(--kx-success-muted);
+  --color-kx-warning: var(--kx-warning);
+  --color-kx-warning-muted: var(--kx-warning-muted);
+  --color-kx-error: var(--kx-error);
+  --color-kx-error-muted: var(--kx-error-muted);
+  --color-kx-info: var(--kx-info);
+  --color-kx-info-muted: var(--kx-info-muted);
+  --color-kx-progress: var(--kx-progress);
+  --color-kx-progress-muted: var(--kx-progress-muted);
+  --color-kx-inactive: var(--kx-inactive);
+  --color-kx-inactive-muted: var(--kx-inactive-muted);
+
+  --color-kx-danger: var(--kx-danger);
+  --color-kx-danger-hover: var(--kx-danger-hover);
+  --color-kx-danger-muted: var(--kx-danger-muted);
+  --color-kx-danger-foreground: var(--kx-danger-foreground);
+
+  --radius-kx-sm: var(--kx-radius-sm);
+  --radius-kx-md: var(--kx-radius-md);
+  --radius-kx-lg: var(--kx-radius-lg);
+  --radius-kx-xl: var(--kx-radius-xl);
+
+  --shadow-kx-sm: var(--kx-shadow-sm);
+  --shadow-kx-md: var(--kx-shadow-md);
+  --shadow-kx-lg: var(--kx-shadow-lg);
+
+  --font-kx-sans: var(--kx-font-sans);
+  --font-kx-mono: var(--kx-font-mono);
+  --font-kx-display: var(--kx-font-display);
+
+  --spacing-kx-1: var(--kx-space-1);
+  --spacing-kx-2: var(--kx-space-2);
+  --spacing-kx-3: var(--kx-space-3);
+  --spacing-kx-4: var(--kx-space-4);
+  --spacing-kx-5: var(--kx-space-5);
+  --spacing-kx-6: var(--kx-space-6);
+  --spacing-kx-8: var(--kx-space-8);
+  --spacing-kx-10: var(--kx-space-10);
+  --spacing-kx-12: var(--kx-space-12);
+}
