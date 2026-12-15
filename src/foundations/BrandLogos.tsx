@@ -1,28 +1,41 @@
-import type { HTMLAttributes, SVGProps } from "react";
+import type { HTMLAttributes, ImgHTMLAttributes } from "react";
 
-export interface KaionexLogoProps extends SVGProps<SVGSVGElement> {
+/** Storybook / static-hosted paths (also under `.storybook/static/brand`). */
+export const BRAND_ASSETS = {
+  mark: "/brand/kaionex-mark.png",
+  wordmark: "/brand/kaionex-wordmark.png",
+  favicon: "/favicon.png",
+} as const;
+
+export interface IonBrandLogoProps
+  extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "alt"> {
+  /** Show triangle mark only (no wordmark / word label). */
   markOnly?: boolean;
+  /** Optional height override (width scales automatically). */
+  height?: number | string;
 }
 
 export function IonLogo({
   markOnly = false,
   className = "",
+  height = 28,
   ...rest
-}: KaionexLogoProps) {
+}: IonBrandLogoProps) {
   return (
     <span
       className={["inline-flex items-center gap-2 text-kx-text", className].join(
         " ",
       )}
     >
-      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden {...rest}>
-        <rect width="32" height="32" rx="8" fill="var(--color-brand-primary)" />
-        <path
-          fill="#fff"
-          d="M9 7h5v18H9V7zm9 6c0-3.314 2.686-6 6-6h1.25v4.5H24c-.828 0-1.5.672-1.5 1.5V25H18V13z"
-        />
-        <circle cx="25" cy="8" r="2.5" fill="#0C111D" />
-      </svg>
+      <img
+        src={BRAND_ASSETS.mark}
+        alt=""
+        height={height}
+        className="w-auto object-contain"
+        style={{ height }}
+        aria-hidden
+        {...rest}
+      />
       {!markOnly ? (
         <span className="text-sm font-semibold tracking-tight">Ion UI</span>
       ) : null}
@@ -30,28 +43,23 @@ export function IonLogo({
   );
 }
 
-/** @deprecated Prefer IonLogo — kept for KAIONEX product shell branding. */
+/** Full KAIONEX wordmark, or triangle mark when `markOnly`. */
 export function KaionexLogo({
   markOnly = false,
   className = "",
+  height = markOnly ? 28 : 22,
   ...rest
-}: KaionexLogoProps) {
+}: IonBrandLogoProps) {
   return (
-    <span
-      className={["inline-flex items-center gap-2 text-kx-text", className].join(
-        " ",
-      )}
-    >
-      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden {...rest}>
-        <rect width="32" height="32" rx="8" fill="var(--color-brand-primary)" />
-        <path
-          d="M8 22V10h3.2l4.2 7.4V10H19v12h-3.1l-4.3-7.5V22H8zm14.5-12h3.2v12h-3.2V10z"
-          fill="#fff"
-        />
-      </svg>
-      {!markOnly ? (
-        <span className="text-sm font-semibold tracking-tight">KAIONEX</span>
-      ) : null}
+    <span className={["inline-flex items-center", className].join(" ")}>
+      <img
+        src={markOnly ? BRAND_ASSETS.mark : BRAND_ASSETS.wordmark}
+        alt="KAIONEX"
+        height={height}
+        className="w-auto object-contain"
+        style={{ height }}
+        {...rest}
+      />
     </span>
   );
 }
@@ -79,12 +87,12 @@ export function PoweredByTechloom({
         .join(" ")}
       {...rest}
     >
-      <span
-        className="flex size-5 items-center justify-center rounded bg-[var(--color-charcoal)] text-[9px] font-bold text-white"
+      <img
+        src={BRAND_ASSETS.mark}
+        alt=""
+        className="size-5 object-contain"
         aria-hidden
-      >
-        T
-      </span>
+      />
       <span>
         Powered by <span className="font-medium text-kx-text">Techloom.ai</span>
       </span>

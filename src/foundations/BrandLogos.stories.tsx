@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { IonLogo, KaionexLogo, PoweredByTechloom } from "./BrandLogos";
+import { IonLogo, KaionexLogo, PoweredByTechloom, BRAND_ASSETS } from "./BrandLogos";
 
 const meta = {
   title: "Foundations/Brand Logos",
@@ -11,11 +11,27 @@ type Story = StoryObj;
 
 export const Marks: Story = {
   render: () => (
-    <div className="flex flex-col gap-6">
-      <IonLogo />
-      <IonLogo markOnly />
-      <KaionexLogo />
-      <PoweredByTechloom />
+    <div className="flex flex-col gap-8">
+      <div className="space-y-3 rounded-kx-xl bg-[var(--color-charcoal)] p-6">
+        <p className="text-xs uppercase tracking-wide text-kx-text-muted">
+          On charcoal
+        </p>
+        <KaionexLogo height={36} />
+        <div className="flex items-center gap-4">
+          <KaionexLogo markOnly height={40} />
+          <IonLogo />
+          <IonLogo markOnly />
+        </div>
+        <PoweredByTechloom className="text-slate-400 hover:text-white" />
+      </div>
+      <div className="space-y-2 text-sm text-kx-text-muted">
+        <p>
+          Wordmark: <code>{BRAND_ASSETS.wordmark}</code>
+        </p>
+        <p>
+          Triangle mark / favicon: <code>{BRAND_ASSETS.mark}</code>
+        </p>
+      </div>
     </div>
   ),
 };

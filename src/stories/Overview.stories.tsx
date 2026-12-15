@@ -2,7 +2,11 @@ import { useState, type ReactNode } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Button, BUTTON_VARIANTS } from "../components/Button";
 import { StatusChip } from "../components/StatusChip";
-import { PoweredByTechloom } from "../foundations/BrandLogos";
+import {
+  IonLogo,
+  KaionexLogo,
+  PoweredByTechloom,
+} from "../foundations/BrandLogos";
 import { brandTokens, statusTokens } from "../foundations/tokens";
 import {
   KaionexProductSwitcher,
@@ -20,25 +24,6 @@ const SWATCHES = [
   { name: "In Progress", hex: statusTokens.inProgress },
   { name: "Inactive", hex: statusTokens.inactive },
 ] as const;
-
-function IonMark({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 64 64"
-      width="40"
-      height="40"
-      aria-hidden
-    >
-      <rect width="64" height="64" rx="16" fill="#00925F" />
-      <path
-        fill="#FFFFFF"
-        d="M18 14h10v36H18V14zm18 12c0-6.627 5.373-12 12-12h2.5v9H48c-1.657 0-3 1.343-3 3v24h-9V26z"
-      />
-      <circle cx="50" cy="16" r="5" fill="#0C111D" />
-    </svg>
-  );
-}
 
 function Glass({
   className = "",
@@ -88,15 +73,18 @@ function OverviewPage() {
 
       <div className="relative mx-auto max-w-6xl px-6 py-10 md:px-10 md:py-14">
         <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <IonMark />
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-brand-primary)]">
-                @kaionex/ion-ui
-              </p>
-              <h1 className="text-2xl font-semibold tracking-tight text-white md:text-3xl">
-                Ion UI
-              </h1>
+          <div className="space-y-4">
+            <KaionexLogo height={40} />
+            <div className="flex items-center gap-3">
+              <IonLogo markOnly height={36} />
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-brand-primary)]">
+                  @kaionex/ion-ui
+                </p>
+                <h1 className="text-2xl font-semibold tracking-tight text-white md:text-3xl">
+                  Ion UI
+                </h1>
+              </div>
             </div>
           </div>
           <PoweredByTechloom className="text-slate-400 hover:text-white" />

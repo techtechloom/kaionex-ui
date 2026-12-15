@@ -3,9 +3,10 @@ export {
   KaionexLogo,
   PoweredByTechloom,
   brandColors,
+  BRAND_ASSETS,
 } from "./BrandLogos";
 export type {
-  KaionexLogoProps,
+  IonBrandLogoProps,
   PoweredByTechloomProps,
 } from "./BrandLogos";
 export {
