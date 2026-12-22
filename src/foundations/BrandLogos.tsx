@@ -84,7 +84,7 @@ export function PoweredByTechloom({
       target="_blank"
       rel="noreferrer"
       className={[
-        "inline-flex items-center gap-2 text-xs text-kx-text-muted transition-colors hover:text-kx-text",
+        "inline-flex items-center gap-1 text-xs text-kx-text-muted transition-colors hover:text-kx-text",
         className,
       ]
         .filter(Boolean)
